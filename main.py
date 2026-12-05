@@ -33,9 +33,16 @@ EXPECTED_SHA256 = "6e37acd25eda9b28189179d8a2810bc1079e4875ddad62a559778953f02ac
 
 
 def validate(line: str) -> None:
-    """Raise ValueError if the line would fail the bounty gate."""
-    if not line or not line.strip():
-        raise ValueError("line is empty or only white space")
+    """Raise ValueError if the line would fail the bounty gate.
+
+    Empty and whitespace-only lines are reported separately: an empty
+    string means the line was never set, while a whitespace-only string
+    means it was set to something that prints as nothing.
+    """
+    if not line:
+        raise ValueError("line is empty")
+    if not line.strip():
+        raise ValueError("line is only white space")
     if len(line) > MAX_LENGTH:
         raise ValueError(
             "line is %d characters, over the %d-character gate"
